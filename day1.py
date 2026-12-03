@@ -22,20 +22,28 @@ for i in range(len(array)):
     else:
         values[array[i]] += 1
 
-unique.sort(reverse = True)
-
 one, two, three = 0, 0, 0
+id1, id2, id3 = 0, 0, 0
 
 for i in unique:
     if values[i] > one:
         three = two
         two = one
         one = values[i]
+
+        id3 = id2
+        id2 = id1
+        id1 = i
     elif values[i] > two:
         three = two
         two = values[i]
+
+        id3 = id2
+        id2 = i
     elif values[i] > three:
         three = values[i]
 
-answer = one * two * three
+        id3 = i
+
+answer = id1 * id2 * id3
 print(answer)
