@@ -24,5 +24,18 @@ for i in range(len(array)):
 
 unique.sort(reverse = True)
 
-answer = unique[0] * unique[1] * unique[2]
+one, two, three = 0, 0, 0
+
+for i in unique:
+    if values[i] > one:
+        three = two
+        two = one
+        one = values[i]
+    elif values[i] > two:
+        three = two
+        two = values[i]
+    elif values[i] > three:
+        three = values[i]
+
+answer = one * two * three
 print(answer)
