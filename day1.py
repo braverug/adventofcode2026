@@ -1,7 +1,7 @@
 def emptyLine():
     try:
         return int(input())
-    except (EOFError):
+    except (EOFError, ValueError):
         return "error"
 
 array = []
